@@ -1,0 +1,31 @@
+{
+ "_source": "Dissertation PDF (Harika-hxx530), Chapter 3 and Conclusion. Wording is paraphrased from the reported results. Please check against the final submitted text.",
+ "H1": {
+  "method": "Style cosine similarity, team points-per-game change before vs after the move, league xG proxy, role fit; combined into Positive / Mixed / Negative.",
+  "finding": "331 league switches detected (6.0% of 5,538 players); 311 classified. Mixed was the largest group (199). Mean team PPG change after a move: -0.029. No uniform direction.",
+  "label": "Mixed",
+  "check": "The dissertation text reports 199 as 60.1%, which fits 331 not 311 (199/311 = 64.0%), and the Negative count is printed as '965'. Settle these figures before comparing numbers.",
+  "uses_catapult": false
+ },
+ "H2": {
+  "method": "Mann-Whitney tests, logistic regression and binned acute:chronic workload ratio (ACWR) on Catapult load measures and injury records.",
+  "finding": "The ACWR sweet spot (0.8-1.3) was not confirmed; the highest injury rate was in the 1.3-1.5 bin. Acceleration load was the only workload variable significant on its own.",
+  "label": "Sweet spot not supported",
+  "check": "The dissertation's acceleration-load result used the uncorrected measure. See the 'v1 on corrected Catapult' result on the comparison pages and rerun before quoting it.",
+  "uses_catapult": true
+ },
+ "H3": {
+  "method": "Z-scores, k-means clusters and a mixed-effects model across physical domains.",
+  "finding": "Cluster-derived peak around age 26-27. The apparent Explosiveness peak was not supported by the independent mixed-effects model.",
+  "label": "Partly supported",
+  "check": "Cluster mean ages are close together, the ANOVA is circular, and the Endurance and Explosiveness domains used the uncorrected Catapult measures. See the corrected-data result.",
+  "uses_catapult": true
+ },
+ "H4": {
+  "method": "Blau diversity index, Spearman correlation with team PPG, and OLS with clustered standard errors for the individual-level interactions.",
+  "finding": "Team level: rho = +0.156, p = 0.0081 (modest positive association). Individual level: no statistically significant conditional effects.",
+  "label": "Modest team-level association only",
+  "check": "",
+  "uses_catapult": false
+ }
+}
