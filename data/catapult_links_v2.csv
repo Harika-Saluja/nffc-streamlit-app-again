@@ -1,0 +1,34 @@
+athlete_id,athlete_name,statsbomb_player_id,how
+d1499ed0-9228-47af-b976-41a3826c7041,Ibrahim Sangare,3017.0,existing
+b3237e47-54d7-4745-bb7e-ff47cfa35356,Chris Wood,3505.0,existing
+c745df76-f5e4-48ee-a208-da5e3465af8a,Oleksandr Zinchenko,3575.0,existing
+3c14335d-e08b-4c71-9adb-c48cacdea183,Ryan Yates,4239.0,existing
+406489c3-ee7c-4f4c-bbe5-8e0208ca0d1e,Callum Hudson-Odoi,4274.0,existing
+dce81187-a886-4762-9263-0cc8efb1a81e,Nikola Milenkovic,5603.0,existing
+148378cd-91bb-486f-9df4-ff25d53a3a7c,Willy Boly,9933.0,existing
+b32d96ba-57fb-4097-b9c3-673ad570f347,Morgan Gibbs-White,9934.0,existing
+5c4ce7ff-d45c-4b36-8a84-4b2319bb4d9b,Neco Williams,34794.0,existing
+53918e68-ece7-44e4-918e-ae57e7876d87,Luca Netz,40943.0,existing
+f3fa2bef-9f9e-42d6-ab7c-c1f7f78b8bcd,Dan Ndoye,45190.0,existing
+40f8407a-cf95-47c6-a281-6cd3b081b0f5,Dilane Bakwa,49225.0,existing
+e72e268c-c91d-40b9-a5ee-7f0090b95894,James McAtee,49667.0,existing
+c4b95bff-f16e-4708-a61f-89705018d800,Elliot Anderson,49702.0,existing
+d7bcbc73-cf72-4d89-82ba-642205e7f0fa,Nicolo Savona,98704.0,existing
+1e5463e5-7f91-4d9b-bbba-2ac6510dae20,Lorenzo Lucca,134057.0,existing
+f057e725-6c0a-45f6-8066-c3635117a99b,Zach Abbott,136661.0,existing
+0a6507c0-542d-4a36-a9cb-4d899eee7790,Omar Richards,,
+c5be3573-7a5f-4c46-9484-b850c4bd8513,Ola Aina,11492.0,name match; played for Forest in lineups
+cde34a32-2eee-43eb-a88d-9f34ea5dcda1,Taiwo Awoniyi,23898.0,name match; played for Forest in lineups
+82e04c5a-f285-4b56-ad17-5a8e7e39f993,Murillo Dos Santos,271487.0,name match; played for Forest in lineups
+978a3a04-fa20-4313-8387-1b8f1471033b,Nicolas Dominguez,28672.0,name match; played for Forest in lineups
+c1e72796-1f4d-4503-a983-748fe9a83d45,Tom Evans,,
+7fded86a-3c17-4bcb-8dd7-adfac5bf74df,Jota Silva,,
+68c26873-d7b2-4f3a-9028-73cea7b14438,Felipe Morato,,
+3af66568-18fc-44f9-aeeb-f43f5ecc0290,David Carmo,,
+34a55fea-936b-4848-bca6-c90d17a6308b,Igor Jesus,,
+7cb59586-6038-442d-b942-b3f7155325f2,Jair Cunha,,
+78b52260-5b38-40ed-a609-4c3687a2556c,Omari Hutchinson,56409.0,unique name match; Forest club not in lineups (2025-26 arrival)
+b261e9d0-5a1d-47e1-af0e-4bcb8a932383,Arnaud Kalimuendo,35705.0,unique name match; Forest club not in lineups (2025-26 arrival)
+e67bb0aa-23cd-4a65-b236-c1ff2882e665,Douglas Luiz,6574.0,unique name match; Forest club not in lineups (2025-26 arrival)
+1c7d0f00-b2db-4dde-aa7a-875d96b2da60,Luis Cuiabano,,
+222f5088-4907-47ce-8e27-cac9f8b90480,Tyler Bindon,,
