@@ -1,0 +1,76 @@
+{
+ "n_moves": 517,
+ "n_train": 254,
+ "n_test": 263,
+ "train_season": "2023-2024",
+ "test_season": "2024-2025",
+ "reps": 400,
+ "effects": {
+  "H1": {
+   "label": "League change (moved league vs stayed)",
+   "effect": 0.07161740907393213,
+   "low": -0.004441023638059428,
+   "high": 0.14131087888313268,
+   "claimed_sign": -1,
+   "delta": 0.05,
+   "verdict": "Inconclusive"
+  },
+  "H2": {
+   "label": "Schedule congestion last season (p90 vs p10)",
+   "effect": 0.022796620373430415,
+   "low": -0.061263515476085315,
+   "high": 0.1077228388751778,
+   "claimed_sign": -1,
+   "delta": 0.05,
+   "verdict": "Inconclusive"
+  },
+  "H3": {
+   "label": "Age 31 vs age 25",
+   "effect": -0.047844574785587735,
+   "low": -0.11313723905085625,
+   "high": 0.013329096984221812,
+   "claimed_sign": -1,
+   "delta": 0.05,
+   "verdict": "Inconclusive"
+  },
+  "H4": {
+   "label": "Squad diversity of new club (p90 vs p10)",
+   "effect": 0.011510994063812702,
+   "low": -0.0784587066354586,
+   "high": 0.0951161308115613,
+   "claimed_sign": 1,
+   "delta": 0.05,
+   "verdict": "Inconclusive"
+  }
+ },
+ "accuracy": [
+  {
+   "model": "Base rate only",
+   "brier": 0.18428646933339493,
+   "logloss": 0.5553249846223782,
+   "auc": null
+  },
+  {
+   "model": "Prior output + minutes only",
+   "brier": 0.1730475062996404,
+   "logloss": 0.531032448743281,
+   "auc": 0.6407035175879396
+  },
+  {
+   "model": "Final model (one measure per hypothesis)",
+   "brier": 0.16858502200003764,
+   "logloss": 0.5274925941273028,
+   "auc": 0.6734453517587939
+  }
+ ],
+ "brier_gain_vs_base": [
+  -0.0005155799731309161,
+  0.015566828602180824,
+  0.03241758743211254
+ ],
+ "rates": {
+  "R": 0.4622823984526112,
+  "Q_given_R": 0.5397489539748954,
+  "S": 0.2495164410058027
+ }
+}

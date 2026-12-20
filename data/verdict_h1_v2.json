@@ -1,0 +1,9 @@
+{
+ "label": "League change (moved league vs stayed)",
+ "effect": 0.07161740907393213,
+ "low": -0.004441023638059428,
+ "high": 0.14131087888313268,
+ "claimed_sign": -1,
+ "delta": 0.05,
+ "verdict": "Inconclusive"
+}

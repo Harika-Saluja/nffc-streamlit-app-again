@@ -16,8 +16,6 @@ gb1_*.csv
 pipelines/
 
 # --- Local data caches ---
-data/
-*.parquet
 *.jsonl
 
 # --- Python ---
@@ -37,14 +35,10 @@ __pycache__/
 # --- Project briefs (kept private until finalised) ---
 projects/
 
-data/
 .env
 .streamlit/secrets.toml
 .venv/
 
-data/
-*.parquet
-*.csv
 *.jsonl
 *.duckdb
 .env

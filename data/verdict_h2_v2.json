@@ -1,0 +1,9 @@
+{
+ "label": "Schedule congestion last season (p90 vs p10)",
+ "effect": 0.022796620373430415,
+ "low": -0.061263515476085315,
+ "high": 0.1077228388751778,
+ "claimed_sign": -1,
+ "delta": 0.05,
+ "verdict": "Inconclusive"
+}
