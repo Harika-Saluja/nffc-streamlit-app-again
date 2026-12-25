@@ -1,9 +1,42 @@
 {
- "label": "Squad diversity of new club (p90 vs p10)",
- "effect": 0.011510994063812702,
- "low": -0.0784587066354586,
- "high": 0.0951161308115613,
+ "label": "Squad composition of new club (high vs low diversity)",
+ "effect": 0.004847884776234268,
+ "low": -0.07885859240580793,
+ "high": 0.12049043157077335,
  "claimed_sign": 1,
  "delta": 0.05,
- "verdict": "Inconclusive"
+ "ensemble_verdict": "Inconclusive",
+ "verdict": "Inconclusive",
+ "learners": {
+  "Logistic regression": {
+   "effect": -0.0030430053169270277,
+   "low": -0.10321618785233126,
+   "high": 0.20430586492099612,
+   "verdict": "Inconclusive"
+  },
+  "Gradient boosting": {
+   "effect": -0.021997635036285657,
+   "low": -0.1256814878082463,
+   "high": 0.04405251962189938,
+   "verdict": "Inconclusive"
+  },
+  "SVM (RBF)": {
+   "effect": 0.03560993220526179,
+   "low": -0.07461857316884976,
+   "high": 0.14309506114074882,
+   "verdict": "Inconclusive"
+  },
+  "Neural net": {
+   "effect": 0.03636805417565464,
+   "low": -0.13958697824529306,
+   "high": 0.18843007278994875,
+   "verdict": "Inconclusive"
+  },
+  "kNN": {
+   "effect": -0.018989555125725338,
+   "low": -0.09899922630560931,
+   "high": 0.074721083172147,
+   "verdict": "Inconclusive"
+  }
+ }
 }

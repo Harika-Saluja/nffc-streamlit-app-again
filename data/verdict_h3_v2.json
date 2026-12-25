@@ -1,9 +1,42 @@
 {
  "label": "Age 31 vs age 25",
- "effect": -0.047844574785587735,
- "low": -0.11313723905085625,
- "high": 0.013329096984221812,
+ "effect": -0.015074335923981386,
+ "low": -0.06836865139235714,
+ "high": 0.03596246440341751,
  "claimed_sign": -1,
  "delta": 0.05,
- "verdict": "Inconclusive"
+ "ensemble_verdict": "Inconclusive",
+ "verdict": "Inconclusive",
+ "learners": {
+  "Logistic regression": {
+   "effect": -0.050552508893838305,
+   "low": -0.1140722643706182,
+   "high": 0.014360297407497773,
+   "verdict": "Inconclusive"
+  },
+  "Gradient boosting": {
+   "effect": 0.0119145038085402,
+   "low": -0.07695746250203143,
+   "high": 0.10951288429517225,
+   "verdict": "Inconclusive"
+  },
+  "SVM (RBF)": {
+   "effect": -0.013753262190132481,
+   "low": -0.07528483391419928,
+   "high": 0.026114073458045624,
+   "verdict": "Inconclusive"
+  },
+  "Neural net": {
+   "effect": -0.01912170935232191,
+   "low": -0.11072933469630118,
+   "high": 0.06733738955178281,
+   "verdict": "Inconclusive"
+  },
+  "kNN": {
+   "effect": -0.003193810444874323,
+   "low": -0.02392301740812375,
+   "high": 0.017732533849129668,
+   "verdict": "Busted: no meaningful effect"
+  }
+ }
 }

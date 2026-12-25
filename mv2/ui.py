@@ -5,24 +5,24 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 from .model import Equation, prepare, drop_bad, contrasts, EFFECTS
-from .verdict import myth_verdict, DELTA, CLAIMED
+from .verdict import myth_verdict, final_verdict, DELTA, CLAIMED
 
 DATA = Path(os.environ.get("MV2_DATA", "data"))
 OLD = json.load(open(Path(__file__).with_name("old_findings.json")))
 COLOURS = {"Supported": "#2e7d32", "Inconclusive": "#8d6e00", "Busted: no meaningful effect": "#b23b3b", "Busted: opposite direction": "#b23b3b"}
 HYP = {
     "H1": dict(title="H1: League adaptation", variable="L", claim="Moving to a different league hurts a player's chance of succeeding.",
-               new="Effect of a league change on P(success), holding age, prior output, minutes, club and position fixed.",
-               why="The old page asked whether a move looked good or bad. This one asks how much a league change shifts the chance of success after the other factors are held fixed."),
+               new="Effect of a league change on P(success). The input is the league style distance: how different the origin and destination leagues look in their players' per-90 output.",
+               why="The old page asked whether a move looked good or bad. Here the five learners estimate how much a league change shifts the chance of success, using a measured league distance instead of a plain yes/no flag."),
     "H2": dict(title="H2: Workload", variable="W_cong", claim="Heavier workload lowers the chance of succeeding at the next club.",
                new="Effect of last season's schedule congestion (appearances of 45+ minutes within 3 days of the previous match) on P(success).",
                why="Catapult data exists for only 5 of the 517 moves, so the equation uses match-schedule load from StatsBomb. Catapult stays in the separate injury study."),
     "H3": dict(title="H3: Age", variable="age", claim="Success chances fall once a player is past the physical peak.",
-               new="Effect of age 31 against age 25 on P(success), with a curved age term.",
-               why="The old page found a peak by clustering. This one estimates the cost of age directly in the same equation as everything else."),
+               new="Effect of age 31 against age 25 on P(success). The boosting, SVM, neural net and kNN learners let the age curve bend freely, so no peak is assumed.",
+               why="The old page found a peak by clustering. Here the age curve is read straight from the learners inside the same equation as everything else."),
     "H4": dict(title="H4: Squad diversity", variable="D", claim="A more nationally diverse squad helps newcomers succeed.",
-               new="Effect of the destination club's previous-season Blau diversity (90th vs 10th percentile) on P(success).",
-               why="The old page tested diversity against team points. This one tests it where it is meant to act: on the newcomer's own outcome."),
+               new="Effect of moving from a low-diversity to a high-diversity destination squad (bottom vs top 10% by Blau index) on P(success). Squad type comes from k-means clustering on Blau diversity, domestic share and number of nations.",
+               why="The old page tested diversity against team points. Here clustering describes the destination squad and the learners test it on the newcomer's own outcome."),
 }
 
 
@@ -79,6 +79,12 @@ def whatif_curve(h, subset):
     for g in grid:
         d = subset.copy()
         d[col] = g
+        if col == "L":
+            d["Ld"] = float(dm[dm.L == 1].Ld.mean()) if g == 1 else 0.0
+        elif col == "D":  # move the whole squad-composition vector with diversity
+            lo_, hi_ = dm.D.quantile([.1, .9])
+            near = dm.iloc[(dm.D - g).abs().argsort()[:30]]
+            d["Dom"], d["NatN"] = float(near.Dom.mean()), float(near.NatN.mean())
         ys.append(eq.p(d).mean())
     return grid, ys
 
@@ -91,13 +97,20 @@ def _new_body(h):
     delta = st.slider("Smallest effect that matters (points)", 1.0, 10.0, DELTA * 100, 0.5, key=f"d_{h}") / 100
     sign = st.radio("Direction the myth claims", ["Harmful (-)", "Helpful (+)"], index=0 if CLAIMED[h] < 0 else 1, key=f"s_{h}", horizontal=True)
     s = -1 if sign.startswith("Harm") else 1
-    v = myth_verdict(rec["low"], rec["high"], delta, s)
+    v = final_verdict(rec, delta, s)
     c1, c2, c3 = st.columns(3)
     c1.metric("Effect on P(success)", f"{pts(rec['effect'])} pts")
     c2.metric("95% interval", f"{pts(rec['low'])} to {pts(rec['high'])}")
     c3.metric("Moves analysed", res["n_moves"])
     verdict_badge(v)
+    st.caption("A firm verdict needs the ensemble and every learner to agree. Otherwise it is Inconclusive.")
     effect_chart(rec, delta)
+    lr = pd.DataFrame([{"Learner": n, "Effect (pts)": round(x["effect"] * 100, 1), "Low": round(x["low"] * 100, 1), "High": round(x["high"] * 100, 1),
+                        "Verdict": myth_verdict(x["low"], x["high"], delta, s)} for n, x in rec["learners"].items()]
+                      + [{"Learner": "Ensemble (average)", "Effect (pts)": round(rec["effect"] * 100, 1), "Low": round(rec["low"] * 100, 1),
+                          "High": round(rec["high"] * 100, 1), "Verdict": myth_verdict(rec["low"], rec["high"], delta, s)}])
+    st.markdown("**Each learner on its own**")
+    st.dataframe(lr, hide_index=True, use_container_width=True)
     st.markdown(f"**What was measured.** {spec['new']}")
     st.markdown(f"**Why this method.** {spec['why']}")
     st.subheader("What-if curve")
@@ -124,18 +137,18 @@ def side_by_side(h, v2_verdict):
     rows = [("Dissertation text (as reported)", o["finding"]), ("Previous method, rerun live on your data", live["v1"])]
     if live["v1c"]:
         rows.append(("Previous method on corrected Catapult data", live["v1c"]))
-    rows.append(("v2: one equation", f"{pts(n['effect'])} points [{pts(n['low'])}, {pts(n['high'])}]"))
-    rows.append(("v2 verdict", v2_verdict))
+    rows.append(("New method: one equation, ensemble of learners", f"{pts(n['effect'])} points [{pts(n['low'])}, {pts(n['high'])}]"))
+    rows.append(("New method verdict (all learners must agree)", v2_verdict))
     st.table(pd.DataFrame(rows, columns=["", h]).set_index(""))
     if o["check"]:
         st.warning(o["check"])
-    st.caption("The methods answer different questions, so compare conclusions rather than numbers. v1 used a different outcome for each hypothesis; v2 uses one.")
+    st.caption("The methods answer different questions, so compare conclusions rather than numbers. v1 used a different outcome for each hypothesis; the new method uses one.")
 
 
 def hypothesis_page(h, legacy_fn):
     spec = HYP[h]
     st.title(spec["title"])
-    t1, t2, t3 = st.tabs(["New method (v2)", "Previous method (v1, live)", "Side by side"])
+    t1, t2, t3 = st.tabs(["New method (v2: learners + one equation)", "Previous method (v1, live)", "Side by side"])
     with t1:
         v = _new_body(h)
     with t2:

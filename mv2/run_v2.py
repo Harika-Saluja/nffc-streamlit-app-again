@@ -1,6 +1,6 @@
-"""Build the move table and write results_v2.json, moves_v2.parquet and verdict_h1_v2.json ... verdict_h4_v2.json.
+"""Build the move table (with the learned-feature columns) and write results_v2.json, moves_v2.parquet and verdict_h1_v2.json ... verdict_h4_v2.json.
 
-    python -m mv2.run_v2 --data <folder with the parquet files> --out <output folder> [--reps 400]
+    python -m mv2.run_v2 --data <folder with the parquet files> --out <output folder> [--reps 200]
 """
 import argparse, json, os
 import pandas as pd
@@ -17,7 +17,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data")
     ap.add_argument("--out", default="data")
-    ap.add_argument("--reps", type=int, default=400)
+    ap.add_argument("--reps", type=int, default=200)
     a = ap.parse_args()
     M, L, V = load(a.data)
     mv, ps = build_moves(M, L, V)
@@ -28,7 +28,7 @@ def main():
     json.dump(res, open(os.path.join(a.out, "results_v2.json"), "w"), indent=1)
     for h, rec in res["effects"].items():
         json.dump(rec, open(os.path.join(a.out, f"verdict_{h.lower()}_v2.json"), "w"), indent=1)
-        print(h, f"{rec['effect']*100:+.1f} pts [{rec['low']*100:+.1f}, {rec['high']*100:+.1f}]", rec["verdict"])
+        print(h, f"{rec['effect']*100:+.1f} pts [{rec['low']*100:+.1f}, {rec['high']*100:+.1f}] ensemble:", rec["ensemble_verdict"], "| final (all learners):", rec["verdict"])
 
 
 if __name__ == "__main__":

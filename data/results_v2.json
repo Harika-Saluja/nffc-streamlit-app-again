@@ -4,43 +4,182 @@
  "n_test": 263,
  "train_season": "2023-2024",
  "test_season": "2024-2025",
- "reps": 400,
+ "reps": 200,
+ "learners": [
+  "Logistic regression",
+  "Gradient boosting",
+  "SVM (RBF)",
+  "Neural net",
+  "kNN"
+ ],
  "effects": {
   "H1": {
    "label": "League change (moved league vs stayed)",
-   "effect": 0.07161740907393213,
-   "low": -0.004441023638059428,
-   "high": 0.14131087888313268,
+   "effect": 0.0505366866803752,
+   "low": -0.0022938834950810374,
+   "high": 0.10747592227192482,
    "claimed_sign": -1,
    "delta": 0.05,
-   "verdict": "Inconclusive"
+   "ensemble_verdict": "Inconclusive",
+   "verdict": "Inconclusive",
+   "learners": {
+    "Logistic regression": {
+     "effect": 0.07063262239166901,
+     "low": -0.000477946275961779,
+     "high": 0.1438774773524394,
+     "verdict": "Inconclusive"
+    },
+    "Gradient boosting": {
+     "effect": 0.05632287377632372,
+     "low": -0.006072870481824472,
+     "high": 0.09123200149025823,
+     "verdict": "Inconclusive"
+    },
+    "SVM (RBF)": {
+     "effect": 0.036722850904623405,
+     "low": -0.009193582012667843,
+     "high": 0.12437481427191902,
+     "verdict": "Inconclusive"
+    },
+    "Neural net": {
+     "effect": 0.0831159680036643,
+     "low": 0.011041426322555,
+     "high": 0.1685307071713725,
+     "verdict": "Inconclusive"
+    },
+    "kNN": {
+     "effect": 0.007749323017408161,
+     "low": -0.03400177949709861,
+     "high": 0.053854390715667284,
+     "verdict": "Inconclusive"
+    }
+   }
   },
   "H2": {
    "label": "Schedule congestion last season (p90 vs p10)",
-   "effect": 0.022796620373430415,
-   "low": -0.061263515476085315,
-   "high": 0.1077228388751778,
+   "effect": 0.009898494186728862,
+   "low": -0.04556717862516204,
+   "high": 0.062332493292609856,
    "claimed_sign": -1,
    "delta": 0.05,
-   "verdict": "Inconclusive"
+   "ensemble_verdict": "Inconclusive",
+   "verdict": "Inconclusive",
+   "learners": {
+    "Logistic regression": {
+     "effect": 0.02482675931264386,
+     "low": -0.06839865627962582,
+     "high": 0.11585986225836165,
+     "verdict": "Inconclusive"
+    },
+    "Gradient boosting": {
+     "effect": 0.0011673880935511027,
+     "low": -0.03478892233768246,
+     "high": 0.03075370754116781,
+     "verdict": "Busted: no meaningful effect"
+    },
+    "SVM (RBF)": {
+     "effect": 0.013689261061916036,
+     "low": -0.05195035278872908,
+     "high": 0.06973072893588156,
+     "verdict": "Inconclusive"
+    },
+    "Neural net": {
+     "effect": -0.0019717711852293984,
+     "low": -0.0921428232245115,
+     "high": 0.09675370807225225,
+     "verdict": "Inconclusive"
+    },
+    "kNN": {
+     "effect": 0.011945841392649897,
+     "low": -0.012269864603481612,
+     "high": 0.032992185686653706,
+     "verdict": "Busted: no meaningful effect"
+    }
+   }
   },
   "H3": {
    "label": "Age 31 vs age 25",
-   "effect": -0.047844574785587735,
-   "low": -0.11313723905085625,
-   "high": 0.013329096984221812,
+   "effect": -0.015074335923981386,
+   "low": -0.06836865139235714,
+   "high": 0.03596246440341751,
    "claimed_sign": -1,
    "delta": 0.05,
-   "verdict": "Inconclusive"
+   "ensemble_verdict": "Inconclusive",
+   "verdict": "Inconclusive",
+   "learners": {
+    "Logistic regression": {
+     "effect": -0.050552508893838305,
+     "low": -0.1140722643706182,
+     "high": 0.014360297407497773,
+     "verdict": "Inconclusive"
+    },
+    "Gradient boosting": {
+     "effect": 0.0119145038085402,
+     "low": -0.07695746250203143,
+     "high": 0.10951288429517225,
+     "verdict": "Inconclusive"
+    },
+    "SVM (RBF)": {
+     "effect": -0.013753262190132481,
+     "low": -0.07528483391419928,
+     "high": 0.026114073458045624,
+     "verdict": "Inconclusive"
+    },
+    "Neural net": {
+     "effect": -0.01912170935232191,
+     "low": -0.11072933469630118,
+     "high": 0.06733738955178281,
+     "verdict": "Inconclusive"
+    },
+    "kNN": {
+     "effect": -0.003193810444874323,
+     "low": -0.02392301740812375,
+     "high": 0.017732533849129668,
+     "verdict": "Busted: no meaningful effect"
+    }
+   }
   },
   "H4": {
-   "label": "Squad diversity of new club (p90 vs p10)",
-   "effect": 0.011510994063812702,
-   "low": -0.0784587066354586,
-   "high": 0.0951161308115613,
+   "label": "Squad composition of new club (high vs low diversity)",
+   "effect": 0.004847884776234268,
+   "low": -0.07885859240580793,
+   "high": 0.12049043157077335,
    "claimed_sign": 1,
    "delta": 0.05,
-   "verdict": "Inconclusive"
+   "ensemble_verdict": "Inconclusive",
+   "verdict": "Inconclusive",
+   "learners": {
+    "Logistic regression": {
+     "effect": -0.0030430053169270277,
+     "low": -0.10321618785233126,
+     "high": 0.20430586492099612,
+     "verdict": "Inconclusive"
+    },
+    "Gradient boosting": {
+     "effect": -0.021997635036285657,
+     "low": -0.1256814878082463,
+     "high": 0.04405251962189938,
+     "verdict": "Inconclusive"
+    },
+    "SVM (RBF)": {
+     "effect": 0.03560993220526179,
+     "low": -0.07461857316884976,
+     "high": 0.14309506114074882,
+     "verdict": "Inconclusive"
+    },
+    "Neural net": {
+     "effect": 0.03636805417565464,
+     "low": -0.13958697824529306,
+     "high": 0.18843007278994875,
+     "verdict": "Inconclusive"
+    },
+    "kNN": {
+     "effect": -0.018989555125725338,
+     "low": -0.09899922630560931,
+     "high": 0.074721083172147,
+     "verdict": "Inconclusive"
+    }
+   }
   }
  },
  "accuracy": [
@@ -57,16 +196,51 @@
    "auc": 0.6407035175879396
   },
   {
-   "model": "Final model (one measure per hypothesis)",
-   "brier": 0.16858502200003764,
-   "logloss": 0.5274925941273028,
-   "auc": 0.6734453517587939
+   "model": "Logistic regression",
+   "brier": 0.17401501257762103,
+   "logloss": 0.5424156792559246,
+   "auc": 0.6549152010050251
+  },
+  {
+   "model": "Gradient boosting",
+   "brier": 0.18182621842770122,
+   "logloss": 0.5520459679237261,
+   "auc": 0.6144001256281406
+  },
+  {
+   "model": "SVM (RBF)",
+   "brier": 0.17225634647194055,
+   "logloss": 0.5246153973525514,
+   "auc": 0.6620603015075376
+  },
+  {
+   "model": "Neural net",
+   "brier": 0.1945719362045418,
+   "logloss": 0.5970386453317267,
+   "auc": 0.6389761306532663
+  },
+  {
+   "model": "kNN",
+   "brier": 0.17871825277566541,
+   "logloss": 0.5433612268099252,
+   "auc": 0.6174623115577889
+  },
+  {
+   "model": "Ensemble (used for the verdicts)",
+   "brier": 0.17135208640134095,
+   "logloss": 0.5250989591499238,
+   "auc": 0.6590766331658291
   }
  ],
  "brier_gain_vs_base": [
-  -0.0005155799731309161,
-  0.015566828602180824,
-  0.03241758743211254
+  -4.2301789824084045e-05,
+  0.012974032750674089,
+  0.02538749472431489
+ ],
+ "brier_gain_vs_logistic": [
+  -0.004617575725143136,
+  0.0025015857145115616,
+  0.009795319278176695
  ],
  "rates": {
   "R": 0.4622823984526112,

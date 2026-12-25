@@ -1,4 +1,5 @@
-"""Build player-level data: output score Y per player-season, and the table of summer moves."""
+"""Build player-level data: output score Y per player-season, and the table of summer moves.
+New columns for the learned features: Ld (league style distance), Dom and NatN (squad composition)."""
 import numpy as np
 import pandas as pd
 
@@ -80,6 +81,17 @@ def build_moves(matches, lineups, events):
         return 1 - (p ** 2).sum()
     div = mins[mins.m >= 450].groupby(["season", "team_name"]).apply(blau, include_groups=False).rename("blau").reset_index()
 
+    # squad composition of each club-season (feeds the H4 squad-type clustering)
+    mm = mins[mins.m >= 450].merge(ts[["season", "team_name", "league"]], on=["season", "team_name"], how="left")
+    mm["dom"] = (mm.c == mm.league.map(HOME)).astype(float)
+    comp = mm.groupby(["season", "team_name"]).agg(Dom=("dom", "mean"), NatN=("c", "nunique")).reset_index()
+
+    # league style profile per league-season (H1): mean per-90 output of regular players, standardised across league-seasons
+    refp = ps[ps.minutes_played >= 450]
+    prof = refp.groupby(["season", "competition"])[MEAS].mean()
+    prof = (prof - prof.mean()) / prof.std().replace(0, 1)
+    style = {k: v.values for k, v in prof.iterrows()}
+
     fa = (L.sort_values(["date", "match_id"]).drop_duplicates(["player_id", "season"])
           [["player_id", "season", "team_name", "rk", "birth_date", "country", "competition"]]
           .rename(columns={"team_name": "B", "rk": "first_rk", "competition": "Bleague"}))
@@ -116,6 +128,14 @@ def build_moves(matches, lineups, events):
     mv["age"] = (pd.to_datetime(mv.season.str[:4] + "-08-01") - pd.to_datetime(mv.birth_date)).dt.days / 365.25
     mv["F"] = (mv.country != mv.Bleague.map(HOME)).astype(int)
     mv = mv.merge(div.rename(columns={"season": "prev", "team_name": "B", "blau": "D"}), on=["prev", "B"], how="left")
+    mv = mv.merge(comp.rename(columns={"season": "prev", "team_name": "B"}), on=["prev", "B"], how="left")
+
+    def _ld(r):
+        a, b = style.get((r.prev, r.Aleague)), style.get((r.prev, r.Bleague))
+        if r.Aleague == r.Bleague:
+            return 0.0
+        return float(np.sqrt(np.mean((a - b) ** 2))) if a is not None and b is not None else np.nan
+    mv["Ld"] = mv.apply(_ld, axis=1)  # style distance between origin and destination league, season before the move
     pp = ts[["season", "team_name", "ppg"]].rename(columns={"season": "prev", "team_name": "B", "ppg": "B_ppg_prev"})
     mv = mv.merge(pp, on=["prev", "B"], how="left")
     mv = mv.merge(ncnt, on=["season", "B"], how="left")
@@ -129,6 +149,7 @@ def build_moves(matches, lineups, events):
     cg = a.groupby(["player_id", "season"]).agg(W_cong=("cong", "sum")).reset_index().rename(columns={"season": "prev"})
     mv = mv.merge(cg, on=["player_id", "prev"], how="left")
     mv.loc[mv.B_prev_missing == 1, "N"] = np.nan
+    mv.loc[mv.B_prev_missing == 1, ["Dom", "NatN"]] = np.nan
     names = lineups.drop_duplicates("player_id")[["player_id", "player_name"]]
     mv = mv.merge(names, on="player_id", how="left")
     return mv.reset_index(drop=True), ps

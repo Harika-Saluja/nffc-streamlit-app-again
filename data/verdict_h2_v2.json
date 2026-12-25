@@ -1,9 +1,42 @@
 {
  "label": "Schedule congestion last season (p90 vs p10)",
- "effect": 0.022796620373430415,
- "low": -0.061263515476085315,
- "high": 0.1077228388751778,
+ "effect": 0.009898494186728862,
+ "low": -0.04556717862516204,
+ "high": 0.062332493292609856,
  "claimed_sign": -1,
  "delta": 0.05,
- "verdict": "Inconclusive"
+ "ensemble_verdict": "Inconclusive",
+ "verdict": "Inconclusive",
+ "learners": {
+  "Logistic regression": {
+   "effect": 0.02482675931264386,
+   "low": -0.06839865627962582,
+   "high": 0.11585986225836165,
+   "verdict": "Inconclusive"
+  },
+  "Gradient boosting": {
+   "effect": 0.0011673880935511027,
+   "low": -0.03478892233768246,
+   "high": 0.03075370754116781,
+   "verdict": "Busted: no meaningful effect"
+  },
+  "SVM (RBF)": {
+   "effect": 0.013689261061916036,
+   "low": -0.05195035278872908,
+   "high": 0.06973072893588156,
+   "verdict": "Inconclusive"
+  },
+  "Neural net": {
+   "effect": -0.0019717711852293984,
+   "low": -0.0921428232245115,
+   "high": 0.09675370807225225,
+   "verdict": "Inconclusive"
+  },
+  "kNN": {
+   "effect": 0.011945841392649897,
+   "low": -0.012269864603481612,
+   "high": 0.032992185686653706,
+   "verdict": "Busted: no meaningful effect"
+  }
+ }
 }
