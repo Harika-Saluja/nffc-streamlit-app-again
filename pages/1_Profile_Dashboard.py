@@ -25,11 +25,11 @@ with c1:
     st.write(f"**Player ID:** {pid}")
     st.write(f"**Birth date:** {bd}")
     s = L[L.player_id == pid]
-    st.write(f"**Matches:** {s.match_id.nunique()}   **Minutes:** {int(s.minutes_played.sum())}")
+    st.write(f"**Matches:** {s.match_id.nunique()}")
+    st.write(f"**Minutes:** {int(s.minutes_played.sum())}")
 with c2:
     st.write("**Teams and leagues (most recent first):**")
     for x in career.itertuples():
         st.write(f"- {x.season}: **{x.team_name}** ({x.competition})")
 st.markdown("---")
-player_ui.panel(pid, name, version)
-st.caption("v1 averages up to four components with equal weights. v2 gives probabilities from the fitted equation. Their scores are on different scales, so look at the ranking of players, not the numbers.")
+player_ui.panel(pid, name, version, compare=True)
