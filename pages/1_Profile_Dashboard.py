@@ -13,9 +13,7 @@ st.sidebar.caption("🟢 has a summer move analysed by v2 · ⚪ none")
 label = st.sidebar.selectbox("Select player", list(players.label))
 row = players[players.label == label].iloc[0]
 pid, name = int(row.player_id), row.player_name
-version = "original"
-if dt.has_corrected():
-    version = "corrected" if st.sidebar.radio("Catapult data for v1 score", ["Original", "Corrected"]) == "Corrected" else "original"
+version = "corrected" if dt.has_corrected() else "original"  # always the corrected Catapult data
 
 st.header(name)
 career = L[L.player_id == pid].merge(M[["match_id", "season", "competition"]], on="match_id")[["season", "competition", "team_name"]].drop_duplicates().sort_values("season", ascending=False)

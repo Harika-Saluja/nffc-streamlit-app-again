@@ -44,9 +44,7 @@ with tab3:
     ids = sorted(set(mv.player_id))
     nm = mv.drop_duplicates("player_id").set_index("player_id").player_name
     lab = {i: f"{nm[i]}" for i in ids}
-    version = "original"
-    if dt.has_corrected():
-        version = "corrected" if st.radio("Catapult data for v1 score", ["Original", "Corrected"], horizontal=True) == "Corrected" else "original"
+    version = "corrected" if dt.has_corrected() else "original"  # always the corrected Catapult data
     a, b = st.columns(2)
     with a:
         pa = st.selectbox("Player A", ids, format_func=lambda i: lab[i], key="pa")
