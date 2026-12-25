@@ -9,10 +9,10 @@ from .ui import moves, equation, prepare, results
 V1_COLOUR, V2_COLOUR = "#4f8bf9", "#2e9e6b"
 
 HELP_V1 = (
-    "The signing score from the dissertation, from 0 to 100. It is the equal-weight average of up to four components, "
+    "The signing score from the dissertation, shown as a percentage from 0% to 100%. It is the equal-weight average of up to four components, "
     "using only those the player has data for: league-move quality, age readiness, injury-risk safety (Catapult) and "
     "current performance percentile (his latest xG per 90 compared with league peers that season). "
-    "70 or more = Strong, 45 to 69 = Mixed, below 45 = Weak. "
+    "70% or more = Strong, 45% to 69% = Mixed, below 45% = Weak. "
     "It describes how good the player looks before a move. It never predicted an outcome."
 )
 HELP_PLAYS = ("Chance that he plays at least half of the new club's league minutes. This is the first factor of the outcome equation. "
@@ -43,7 +43,7 @@ def v2_rows(pid):
 def _bars(labels, values, colours, height, key, xtitle=None, refs=None):
     """Thin horizontal bars on a fixed 0-100 axis."""
     f = go.Figure(go.Bar(x=values, y=labels, orientation="h", marker_color=colours, width=0.32,
-                         text=[f"{v:.0f}" for v in values], textposition="outside", cliponaxis=False))
+                         text=[f"{v:.0f}%" for v in values], textposition="outside", cliponaxis=False))
     for x, t in (refs or []):
         f.add_vline(x=x, line_dash="dot", line_width=1, annotation_text=t, annotation_position="top")
     f.update_layout(height=height, margin=dict(l=10, r=30, t=25, b=30), xaxis=dict(range=[0, 100], title=xtitle),
@@ -61,7 +61,7 @@ def panel(pid, name, version="original", key="", compare=False):
             st.info("Not enough data for a v1 score.")
         else:
             word = "Strong" if sc["overall"] >= 70 else "Mixed" if sc["overall"] >= 45 else "Weak"
-            st.metric("Signing score", f"{sc['overall']:.0f} / 100", help=HELP_V1)
+            st.metric("Signing score", f"{sc['overall']:.0f}%", help=HELP_V1)
             st.caption(f"{word} signing case under the v1 rule. Components with data: {', '.join(sc['components'])}.")
             _bars(list(sc["components"]), list(sc["components"].values()), V1_COLOUR, 110 + 38 * len(sc["components"]),
                   f"v1bars_{pid}_{key}", refs=[(45, "Mixed"), (70, "Strong")])
@@ -98,18 +98,18 @@ def _comparison(pid, sc, rows, key):
     v1 = sc["overall"]
     word = "Strong" if v1 >= 70 else "Mixed" if v1 >= 45 else "Weak"
     ok = (r.R == 1) and (r.Q == 1)
-    st.caption("Both methods on the same 0 to 100 scale. v1 is a score, v2 is a chance in percent.")
-    labels = ["v1: signing score", "v2: P(plays)", "v2: P(good | plays)", "v2: P(success)"]
+    st.caption("Both methods are shown as percentages on the same 0% to 100% axis. v1 is a signing score, v2 is a chance of success.")
+    labels = ["v1: signing score (%)", "v2: P(plays)", "v2: P(good | plays)", "v2: P(success)"]
     vals = [v1, r.p_play * 100, r.p_good * 100, r.p_success * 100]
     _bars(labels, vals, [V1_COLOUR, V2_COLOUR, V2_COLOUR, V2_COLOUR], 230, f"cmp_{pid}_{key}",
-          xtitle="Score (v1) or percent (v2), same axis", refs=[(base, "typical move")])
+          xtitle="Percent (same axis for both)", refs=[(base, "typical move")])
     v1_fav = v1 >= 45
     v2_fav = r.p_success * 100 >= base
     outcome = "a success (he played at least half the minutes and his output was above the median)" if ok else \
         "not a success (" + ("he played at least half the minutes but his output was below the median" if r.R == 1
                              else f"he played only {r.share*100:.0f}% of the minutes") + ")"
     lines = [
-        f"- **v1** rates him {v1:.0f} out of 100, a {word.lower()} signing case. It looks only at the player before the move.",
+        f"- **v1** rates him {v1:.0f}%, a {word.lower()} signing case. It looks only at the player before the move.",
         f"- **v2** gives this move a {r.p_success*100:.0f}% chance of success, {'above' if v2_fav else 'below'} the typical {base:.0f}%. "
         f"The weak link is {'playing time' if r.p_play <= r.p_good else 'performance once he plays'} "
         f"({r.p_play*100:.0f}% to play, {r.p_good*100:.0f}% to be above median if he plays).",
