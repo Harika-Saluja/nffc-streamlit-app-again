@@ -1,4 +1,4 @@
-"""Shared Streamlit helpers for the v2 pages. Data comes from the folder in MV2_DATA (default: ./data)."""
+﻿"""Shared Streamlit helpers for the v2 pages. Data comes from the folder in MV2_DATA (default: ./data)."""
 import json, os
 from pathlib import Path
 import numpy as np
@@ -213,16 +213,16 @@ def _player_check(best):
     nm = dm.drop_duplicates("player_id").set_index("player_id").player_name
     changers = set(dm[dm.L == 1].player_id)
     st.subheader("Check one player")
-    st.caption("🟢 = changed league in a summer move, so H1 can be checked. ⚪ = only same-league moves, so H1 does not apply. "
+    st.caption("ðŸŸ¢ = changed league in a summer move, so H1 can be checked. âšª = only same-league moves, so H1 does not apply. "
                "Players with no analysed summer move (2023-24 or 2024-25) are not in the list.")
     mode = st.radio("Show", ["League changers only", "All players with a summer move"], horizontal=True, key="h1_mode",
                     help="The move table holds one row per summer move. League changers are the ones where the origin and destination clubs are in different leagues.")
     ids = sorted(changers if mode.startswith("League") else set(dm.player_id), key=lambda i: nm[i])
-    pid = st.selectbox("Player", ids, format_func=lambda i: f"{'🟢' if i in changers else '⚪'} {nm[i]}", key="h1_player",
+    pid = st.selectbox("Player", ids, format_func=lambda i: f"{'ðŸŸ¢' if i in changers else 'âšª'} {nm[i]}", key="h1_player",
                        help="Pick a player to see how his move turned out and what the model says the league change itself did.")
     chg_ld = dm[dm.L == 1].Ld
     for i, r in enumerate(dm[dm.player_id == pid].itertuples()):
-        st.markdown(f"**{r.season}: {r.A} ({r.Aleague}) → {r.B} ({r.Bleague})**")
+        st.markdown(f"**{r.season}: {r.A} ({r.Aleague}) â†’ {r.B} ({r.Bleague})**")
         if r.L == 0:
             st.info("Same league, so there was no league change to judge. H1 does not apply to this move.")
             continue
@@ -357,4 +357,3 @@ def hypothesis_page(h, legacy_fn):
     with t3:
         side_by_side(h, v)
  
-Claude finished the response
